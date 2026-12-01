@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120c0a">
+  <meta name="description" content="A little birthday story for Yukti.">
+  <title>For Yukti, with love ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background: 3D floating hearts + stars -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <!-- Story progress -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <main class="story" id="story">
+
+    <!-- 0 · The gift -->
+    <section class="scene scene-gate is-active" data-scene="gate">
+      <div class="gate-wrap">
+        <p class="kicker">a little surprise for</p>
+        <h1 class="gate-name" data-name>Yukti</h1>
+        <button class="gift" id="gift" type="button" aria-label="Open your birthday surprise"><span class="open-ring"><span>Open</span></span></button>
+        <p class="hint">tap to open <span>♡</span></p>
+      </div>
+    </section>
+
+    <!-- 1 · Happy Birthday -->
+    <section class="scene scene-title" data-scene="title">
+      <div class="orbit-wrap" aria-hidden="true"><div class="orbit" id="orbit"></div></div>
+      <div class="title-text">
+        <h2 class="hb" id="hb">Happy Birthday</h2>
+        <p class="big-name" data-name>Yukti</p>
+        <p class="title-sub" id="titleSub"></p>
+      </div>
+    </section>
+
+    <!-- 2 · The letter -->
+    <section class="scene scene-letter" data-scene="letter">
+      <article class="letter-card">
+        <header class="letter-head">
+          <p class="script" id="letterGreeting"></p>
+          <h2 id="letterTitle"></h2>
+        </header>
+        <div class="letter-scroll" id="letterScroll">
+          <div class="letter-body" id="letterBody"></div>
+        </div>
+        <footer class="letter-sign" id="letterSign"></footer>
+      </article>
+    </section>
+
+    <!-- 3 · Photos -->
+    <section class="scene scene-photos" data-scene="photos">
+      <div class="scene-head">
+        <p class="kicker">little moments</p>
+        <h2 id="photosTitle"></h2>
+      </div>
+      <div class="carousel"><div class="ring" id="ring"></div></div>
+      <div class="caption" id="caption"><b></b><span></span></div>
+    </section>
+
+    <!-- 4 · Film -->
+    <section class="scene scene-film" data-scene="film">
+      <div class="scene-head">
+        <p class="kicker">press play</p>
+        <h2 id="filmTitle"></h2>
+        <p class="film-note" id="filmNote"></p>
+      </div>
+      <div class="film-frame">
+        <video id="film" playsinline webkit-playsinline preload="metadata"></video>
+        <button class="film-play" id="filmPlay" type="button" aria-label="Play the film" hidden>▶</button>
+      </div>
+    </section>
+
+    <!-- 5 · Finale -->
+    <section class="scene scene-finale" data-scene="finale">
+      <div class="finale-top">
+        <h2 class="finale-title"><span id="endingTitle"></span><em data-name>Yukti</em></h2>
+      </div>
+      <button class="cake" id="cake" type="button" aria-label="Blow out the candles">
+        <span class="candles" id="candles"></span>
+        <span class="tier tier-2"><span class="top"></span><span class="body"></span></span>
+        <span class="tier tier-1"><span class="top"></span><span class="body"></span></span>
+        <span class="plate"></span>
+      </button>
+      <p class="wish-hint" id="wishHint"></p>
+      <div class="finale-end">
+        <p class="ending-message" id="endingMessage"></p>
+        <div class="finale-actions">
+          <button type="button" class="pill" id="replay">Watch again ↺</button>
+          <button type="button" class="pill ghost" id="reread">Read the letter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confetti / fireworks layer -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <nav class="controls" id="controls" aria-label="Story controls">
+    <button type="button" id="prevBtn" aria-label="Previous">‹</button>
+    <button type="button" id="playBtn" aria-label="Pause" class="play-btn"><span class="i-pause"></span></button>
+    <button type="button" id="speedBtn" aria-label="Change speed" class="speed">1×</button>
+    <button type="button" id="nextBtn" aria-label="Next">›</button>
+  </nav>
+
+  <noscript><p class="noscript">Please turn on JavaScript to open this surprise ♡</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
